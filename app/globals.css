@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0d10;
+  --color-panel: #14171c;
+  --color-panel-2: #1a1e25;
+  --color-border: #262b34;
+  --color-fg: #e6e8ec;
+  --color-fg-dim: #9aa3b2;
+  --color-accent: #7cc4ff;
+  --color-accent-warm: #ffb27a;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+a { color: var(--color-accent); }
+a:hover { text-decoration: underline; }
+
+.prose-axis h1 { font-size: 1.6rem; font-weight: 600; margin-top: 1.2rem; margin-bottom: 0.6rem; }
+.prose-axis h2 { font-size: 1.2rem; font-weight: 600; margin-top: 1.4rem; margin-bottom: 0.5rem; color: var(--color-accent-warm); }
+.prose-axis h3 { font-size: 1.0rem; font-weight: 600; margin-top: 1.1rem; margin-bottom: 0.4rem; }
+.prose-axis p  { margin: 0.6rem 0; line-height: 1.65; color: var(--color-fg); }
+.prose-axis ul { list-style: disc; margin: 0.5rem 0 0.5rem 1.4rem; }
+.prose-axis ol { list-style: decimal; margin: 0.5rem 0 0.5rem 1.4rem; }
+.prose-axis li { margin: 0.2rem 0; line-height: 1.55; }
+.prose-axis code { background: var(--color-panel-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.9em; }
+.prose-axis blockquote { border-left: 3px solid var(--color-border); padding-left: 0.8rem; color: var(--color-fg-dim); margin: 0.8rem 0; }
+.prose-axis strong { color: #fff; }

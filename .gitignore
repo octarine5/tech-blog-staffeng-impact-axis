@@ -1,0 +1,101 @@
+node_modules/
+.next/
+out/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# --- appended by project-archiving-logistics ---
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+.Python
+build/
+dist/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- Virtual envs -----------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.env
+*.venv/
+contexthub_venv/
+
+# --- Node -------------------------------------------------------------------
+.npm/
+.yarn/
+.pnp.*
+.nuxt/
+.cache/
+.vite/
+.parcel-cache/
+
+# --- IDEs / OS --------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+.ipynb_checkpoints/
+
+# --- Logs & runtime ---------------------------------------------------------
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# --- ML / data artifacts (large binaries should not live in git) ------------
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.ckpt
+*.onnx
+*.h5
+*.pkl
+*.pickle
+*.npz
+*.parquet
+checkpoints/
+weights/
+models/cache/
+datasets/
+data/raw/
+data/processed/
+mlruns/
+wandb/
+
+# Allow tiny sample artifacts (committed under artifacts/samples/)
+!artifacts/samples/**
+
+# --- Load test outputs ------------------------------------------------------
+loadtest/run_*.csv
+loadtest/run_*.html
+loadtest-results/
+traffic.jsonl
+
+# --- Local secrets / config -------------------------------------------------
+*.env.local
+.envrc
+secrets/
+credentials.json
+*.pem
+*.key
+
+# --- Coverage / temp --------------------------------------------------------
+coverage/
+tmp/
+temp/
