@@ -4,6 +4,7 @@ const items = [
   { href: "/", label: "Home" },
   { href: "/axes", label: "Business Axes" },
   { href: "/principles", label: "Eng Principles" },
+  { href: "/depth", label: "Technical Bar" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/proposals", label: "Proposals" },
   { href: "/intel", label: "Intel" },

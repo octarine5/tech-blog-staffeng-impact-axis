@@ -23,10 +23,12 @@ app/
   page.tsx                 # home
   axes/                    # business impact axes (index + detail)
   principles/              # engineering principle axes (index + detail)
+  depth/                   # technical bar — depth + systematic thinking
   portfolio/  proposals/  intel/  stories/   # stubs — see below
 content/
   axes/<slug>.md           # business impact axes
   principles/<slug>.md     # engineering principles
+  depth/<slug>.md          # technical bar entries (with `canon:` of industry refs)
   portfolio/<slug>.md      # (planned) your projects
   proposals/<slug>.md      # (planned) active proposals
   intel/<yyyy-ww>.md       # (planned) weekly blog digest + funding
@@ -38,13 +40,13 @@ components/                # Nav, AxisCard, Stub
 
 ## Axis schema
 
-Every axis (business or engineering) is one markdown file with this frontmatter:
+Every axis (business, engineering, or depth) is one markdown file with this frontmatter:
 
 ```yaml
 ---
 name: <Display name>
 slug: <kebab-case>
-category: business | engineering
+category: business | engineering | depth
 horizon: short | medium | long
 summary: <one-line>
 typical_artifacts:
@@ -53,6 +55,8 @@ common_pitfalls:
   - <anti-pattern>
 related:
   - <other axis slug>
+canon:                     # depth entries: industry-standard references
+  - <book / paper / talk>  # (optional on business / engineering)
 ---
 ```
 
@@ -72,8 +76,16 @@ multi-tenant-platform · toil-reduction · customer-experience · risk-reduction
 modularity · clarity · tech-debt · safety · simplicity · observability ·
 scalability · security
 
+**Technical bar — depth** (`content/depth/`):
+system-design · distributed-systems · performance-engineering · data-systems ·
+concurrency · ml-ai-systems · systematic-thinking · technical-communication ·
+operational-excellence
+
 Each one carries: what it is, signals, anti-signals, the
 **starter / strong / staff+** rubric, questions to ask, and evidence patterns.
+Technical-bar entries additionally carry a **`canon`** — the books, papers, and
+talks that anchor the industry-standard bar so you can read the room (and prove
+it in interviews and design reviews).
 
 ## Next wedges (the stubs)
 

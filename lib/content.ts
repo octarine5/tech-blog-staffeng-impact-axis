@@ -3,7 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 
-export type AxisCategory = "business" | "engineering";
+export type AxisCategory = "business" | "engineering" | "depth";
 export type Horizon = "short" | "medium" | "long";
 
 export interface AxisFrontmatter {
@@ -15,6 +15,8 @@ export interface AxisFrontmatter {
   typical_artifacts?: string[];
   common_pitfalls?: string[];
   related?: string[];
+  /** Canonical references — papers, books, talks — that anchor the industry bar. */
+  canon?: string[];
 }
 
 export interface Axis extends AxisFrontmatter {
@@ -41,12 +43,19 @@ async function loadAxisFile(file: string): Promise<Axis> {
   return { ...fm, html, raw: content };
 }
 
+function dirForCategory(category: AxisCategory): string {
+  switch (category) {
+    case "business":
+      return path.join(CONTENT_ROOT, "axes");
+    case "engineering":
+      return path.join(CONTENT_ROOT, "principles");
+    case "depth":
+      return path.join(CONTENT_ROOT, "depth");
+  }
+}
+
 export async function getAxesByCategory(category: AxisCategory): Promise<Axis[]> {
-  const dir =
-    category === "business"
-      ? path.join(CONTENT_ROOT, "axes")
-      : path.join(CONTENT_ROOT, "principles");
-  const files = await listMarkdown(dir);
+  const files = await listMarkdown(dirForCategory(category));
   const axes = await Promise.all(files.map(loadAxisFile));
   return axes.sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -55,11 +64,7 @@ export async function getAxis(
   category: AxisCategory,
   slug: string,
 ): Promise<Axis | null> {
-  const dir =
-    category === "business"
-      ? path.join(CONTENT_ROOT, "axes")
-      : path.join(CONTENT_ROOT, "principles");
-  const file = path.join(dir, `${slug}.md`);
+  const file = path.join(dirForCategory(category), `${slug}.md`);
   try {
     return await loadAxisFile(file);
   } catch {

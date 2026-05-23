@@ -2,9 +2,10 @@ import Link from "next/link";
 import { getAxesByCategory } from "@/lib/content";
 
 export default async function Home() {
-  const [business, principles] = await Promise.all([
+  const [business, principles, depth] = await Promise.all([
     getAxesByCategory("business"),
     getAxesByCategory("engineering"),
+    getAxesByCategory("depth"),
   ]);
 
   return (
@@ -14,9 +15,12 @@ export default async function Home() {
           The Impact Axis Playbook
         </h1>
         <p className="mt-3 max-w-3xl text-[var(--color-fg-dim)] leading-relaxed">
-          A governing playbook for staff/principal engineers. Each axis defines what
-          impact looks like, how to recognize the opportunity, and the rubric for
-          starter → strong → staff+ work. Use it to frame proposals, score projects,
+          A governing playbook for staff/principal engineers. Three lenses on the work:
+          the <strong className="text-white">business axes</strong> the work is graded
+          against, the <strong className="text-white">engineering principles</strong> that
+          keep systems livable, and the <strong className="text-white">technical bar</strong>
+          — depth, systematic thinking, and presentation impact — that proves you operate at
+          the industry-standard senior level. Use it to frame proposals, score projects,
           collect interview stories, and benchmark against the industry.
         </p>
       </section>
@@ -54,6 +58,32 @@ export default async function Home() {
             <Link
               key={a.slug}
               href={`/principles/${a.slug}`}
+              className="no-underline block rounded-lg border border-[var(--color-border)] bg-[var(--color-panel)] hover:bg-[var(--color-panel-2)] p-4 transition"
+            >
+              <h3 className="text-white font-semibold">{a.name}</h3>
+              <p className="mt-1 text-sm text-[var(--color-fg-dim)]">{a.summary}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-xl font-semibold text-white">Technical Bar</h2>
+          <Link href="/depth" className="text-sm no-underline hover:underline">
+            See all →
+          </Link>
+        </div>
+        <p className="mt-1 text-sm text-[var(--color-fg-dim)] max-w-3xl">
+          Depth, systematic thinking, and presentation impact — each bar carries a canon of
+          industry-standard references so you can show you are matching the high bar, not
+          guessing at it.
+        </p>
+        <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {depth.slice(0, 6).map((a) => (
+            <Link
+              key={a.slug}
+              href={`/depth/${a.slug}`}
               className="no-underline block rounded-lg border border-[var(--color-border)] bg-[var(--color-panel)] hover:bg-[var(--color-panel-2)] p-4 transition"
             >
               <h3 className="text-white font-semibold">{a.name}</h3>
